@@ -1,4 +1,4 @@
-### What is the challenge
+### What are the challenge
 
 1. Ambiguity. Ambiguity causes confusion, needs interpretation.
 
