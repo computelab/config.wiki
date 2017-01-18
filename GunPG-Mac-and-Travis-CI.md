@@ -4,6 +4,20 @@
 
 ### Local development
 
-1. Create a key pair for signing locally. (Note ideally we want to avoid signing entirely when developing locally. But I don't know an easy way of doing it.)
-2. Add the signing signatory in the file `gradle.properties` in the user's home directory. The location of this file can be specified by the $GRADLE_USER_HOME environment variable. Default is `~/.gradle/`
-3. As we are adding sensitive information. Make sure only the current user has access to the `gradle.properties` file.
+We may want to avoid signing entirely when developing locally. This is certainly a viable option. I just don't know an easy way of doing it. On the other hand, signing locally has the advantage of always testing the signing step.
+
+1. Create a new key pair, or choose an existing one, for signing locally.
+
+2. Add the signing signatory in the file `gradle.properties` in the user's home directory. The location of this file, the "gradle user home", can be specified by the $GRADLE_USER_HOME environment variable. Default is `~/.gradle/`.
+
+3. As we are adding sensitive information, make sure only the current user has access to this `gradle.properties` file.
+
+### Travis CI
+
+1. One of the signing properties is the `secring.gpg` file. It is fine when used locally. However, we don't want to expose it in the repository for the CI service. Two reasons. First, the key pairs are for personal use. Second, the `secring.gpg` file is the entire key ring of private keys.
+
+2. A solution is to use a devoted user for this purpose. We can add a user locally and call it `travis` for example. We can even do it on a virtual machine to make it portable.
+
+3. Create a key pair and grab the `secring.gpg` file. Encrypt the file using command-line `travis`. Add the encrypted file to the repository. Note do NOT add the original `secring.gpg` file.
+
+4. Pass in the signatory as environment variables. For details, see [Gradle's chapter on the build environment](https://docs.gradle.org/current/userguide/build_environment.html)
