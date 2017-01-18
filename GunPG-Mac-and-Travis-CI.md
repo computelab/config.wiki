@@ -16,8 +16,8 @@ We may want to avoid signing entirely when developing locally. This is certainly
 
 1. One of the signing properties is the `secring.gpg` file. It is fine when used locally. However, we don't want to expose it in the repository for the CI service. Two reasons. First, the key pairs are for personal use. Second, the `secring.gpg` file is the entire key ring of private keys.
 
-2. A solution is to use a devoted user for this purpose. We can add a user locally and call it `travis` for example. We can even do it on a virtual machine to make it portable.
+2. A solution to the above problem is to use a devoted user for this purpose. We can add a user locally and call it `travis` for example. We can even do it on a virtual machine to make it portable.
 
 3. Create a key pair and grab the `secring.gpg` file. Encrypt the file using command-line `travis`. Add the encrypted file to the repository. Note do NOT add the original `secring.gpg` file.
 
-4. Pass in the signatory as environment variables. For details, see [Gradle's chapter on the build environment](https://docs.gradle.org/current/userguide/build_environment.html)
+4. Pass in the signatory as environment variables. For details, see [Gradle's chapter on the build environment](https://docs.gradle.org/current/userguide/build_environment.html).
