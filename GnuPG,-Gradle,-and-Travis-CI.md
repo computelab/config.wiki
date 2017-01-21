@@ -1,6 +1,8 @@
-1. [Working with PGP signatures](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
-2. Install [GPG Suite](https://gpgtools.org/)
-3. [OSSRH Guide](http://central.sonatype.org/pages/ossrh-guide.html)
+### GnuPG
+
+1. On Debian or Ubuntu, GnuPG is available 
+
+2. On Mac, install and use [GPG Suite](https://gpgtools.org/)
 
 ### Local development
 
@@ -21,3 +23,9 @@ We may want to avoid signing entirely when developing locally. This is certainly
 3. Create a key pair and grab the `secring.gpg` file. Encrypt the file using command-line `travis`. Add the encrypted file to the repository. Note do NOT add the original `secring.gpg` file.
 
 4. Pass in the signatory as environment variables. For details, see [Gradle's chapter on the build environment](https://docs.gradle.org/current/userguide/build_environment.html).
+
+### Links
+
+1. [Working with PGP signatures](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
+
+2. [OSSRH Guide](http://central.sonatype.org/pages/ossrh-guide.html)
