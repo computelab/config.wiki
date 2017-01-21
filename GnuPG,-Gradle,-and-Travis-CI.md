@@ -1,6 +1,6 @@
 ### GnuPG
 
-1. On Debian or Ubuntu, GnuPG is available 
+1. On Debian or Ubuntu, GnuPG is available as `pgp` or `pgp2`. For details, see [Debian GnuPG](https://wiki.debian.org/GnuPG). Make sure to follow [best practices](https://riseup.net/en/security/message-security/openpgp/best-practices).
 
 2. On Mac, install and use [GPG Suite](https://gpgtools.org/)
 
