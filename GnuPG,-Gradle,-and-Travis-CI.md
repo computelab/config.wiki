@@ -24,6 +24,29 @@ We may want to avoid signing entirely when developing locally. This is certainly
 
 4. Pass in the signatory as environment variables. For details, see [Gradle's chapter on the build environment](https://docs.gradle.org/current/userguide/build_environment.html).
 
+### Debian GnuPG Setup
+
+```bash
+# Install tools
+sudo apt-get install gnupg-curl
+# Set up key server cert
+wget https://sks-keyservers.net/sks-keyservers.netCA.pem
+mv sks-keyservers.netCA.pem sks-keyservers.netCA.crt
+sudo mv sks-keyservers.netCA.crt /usr/local/share/ca-certificates
+sudo update-ca-certificates
+# GnuPG config
+wget https://raw.githubusercontent.com/ioerror/duraconf/master/configs/gnupg/gpg.conf
+mv ~/.gnupg/gpg.conf ~/.gnupg/gpg.conf.old
+mv gpg.conf ~/.gnupg
+```
+
+### Debian GnuPG Use
+
+1. `gpg2 --version`
+2. `gpg2 --gen-key`
+3. Needs disk activities for entropy, open a new terminal `dd if=/dev/sda of=/dev/zero`
+4. `gpg2 --list-keys`
+
 ### Links
 
 1. [Working with PGP signatures](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
