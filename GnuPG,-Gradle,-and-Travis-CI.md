@@ -33,11 +33,13 @@ sudo apt-get install gnupg-curl
 wget https://sks-keyservers.net/sks-keyservers.netCA.pem
 mv sks-keyservers.netCA.pem sks-keyservers.netCA.crt
 sudo mv sks-keyservers.netCA.crt /usr/local/share/ca-certificates
-sudo update-ca-certificates
+# No need to install as root
+# sudo update-ca-certificates
 # GnuPG config
 wget https://raw.githubusercontent.com/ioerror/duraconf/master/configs/gnupg/gpg.conf
 mv ~/.gnupg/gpg.conf ~/.gnupg/gpg.conf.old
 mv gpg.conf ~/.gnupg
+# Edit ~/.gunpg/gpg.conf
 ```
 
 ### Debian GnuPG Use
@@ -46,6 +48,9 @@ mv gpg.conf ~/.gnupg
 2. `gpg2 --gen-key`
 3. Needs disk activities for entropy, open a new terminal `dd if=/dev/sda of=/dev/zero`
 4. `gpg2 --list-keys`
+5. `gpg2 --list-secret-keys`
+6. `gpg2 --keyserver  hkps://hkps.pool.sks-keyservers.net --send-keys <kid>` distribute the public key
+
 
 ### Links
 
