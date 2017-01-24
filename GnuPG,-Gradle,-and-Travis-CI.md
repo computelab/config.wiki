@@ -40,6 +40,8 @@ wget https://raw.githubusercontent.com/ioerror/duraconf/master/configs/gnupg/gpg
 mv ~/.gnupg/gpg.conf ~/.gnupg/gpg.conf.old
 mv gpg.conf ~/.gnupg
 # Edit ~/.gunpg/gpg.conf
+# Install ssh server for scp the ring file
+sudo apt-get install openssh-server
 ```
 
 ### Debian GnuPG Use
