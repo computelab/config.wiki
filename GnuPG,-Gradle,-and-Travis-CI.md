@@ -53,6 +53,19 @@ sudo apt-get install openssh-server
 5. `gpg2 --list-secret-keys`
 6. `gpg2 --keyserver  hkps://hkps.pool.sks-keyservers.net --send-keys <kid>` distribute the public key
 
+### Travis Encrypt
+
+1. `travis login --github-token <token>` if you have set up an access token
+
+2. `travis encrypt-file secring.gpg -add` note it will ask to confirm the repo
+
+    ```
+    Detected repository as neurite/config, is this correct? |yes| no 
+    Repository slug (owner/name): |neurite/config| computelab/config
+    encrypting secring.gpg for computelab/config
+    storing result as secring.gpg.enc
+    storing secure env variables for decryption
+    ```
 
 ### Links
 
