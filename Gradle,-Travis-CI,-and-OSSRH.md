@@ -1,6 +1,10 @@
+# Signing
+
 ### GnuPG
 
-1. On Debian or Ubuntu, GnuPG is available as `pgp` or `pgp2`. For details, see [Debian GnuPG](https://wiki.debian.org/GnuPG). Make sure to follow [best practices](https://riseup.net/en/security/message-security/openpgp/best-practices).
+Artifacts must be signed in order to be uploaded to the central repository. Signing must be done via PGP. The tool to use is GnuPG.
+
+1. On Debian or Ubuntu, GnuPG is available as `pgp` or `pgp2`. For details, see [Debian GnuPG](https://wiki.debian.org/GnuPG). Make sure to follow [best practices](https://riseup.net/en/security/message-security/openpgp/best-practices) as much as possible.
 
 2. On Mac, install and use [GPG Suite](https://gpgtools.org/)
 
