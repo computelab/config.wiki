@@ -45,15 +45,18 @@ Note the signing plugin claims to support subkeys out of the box. So, for Gradle
 
 ### Travis CI
 
-The signing signatory are all sensitive information. Uploading them to CI services like Travis CI poses new challenges. First, the key pairs are for personal use. The `secring.gpg` file is the entire key ring of all the private keys. Instead, we should use a devoted keyring just for artifacts signing. Second, the password and the `secring.gpg` file must be sufficiently encrypted.
+The signing signatory are all sensitive information. Uploading them to CI services like Travis CI poses new challenges.
 
-For the first challenge, we can use a devoted OS user just for this purpose. Or we can do it on a virtual machine and make it portable.
+First, the key pairs are for personal use. The `secring.gpg` file is the entire key ring of all the private keys. Instead, we should use a devoted keyring just for artifacts signing. To achieve that, we can use a devoted OS user just for this purpose. Or we can do it on a virtual machine and make it portable.
 
-For the second challenge, the password and the keyring can be encrypted by Travis.
+Second, the signing password and the signing keyring file must be sufficiently encrypted. We can use the travis command-line to [encrypt passwords](https://docs.travis-ci.com/user/encryption-keys/) or to [encrypt files](https://docs.travis-ci.com/user/encrypting-files/).
 
-3. Create a key pair and grab the `secring.gpg` file. Encrypt the file using command-line `travis`. Add the encrypted file to the repository. Note do NOT add the original `secring.gpg` file.
 
 4. Pass in the signatory as environment variables. For details, see [Gradle's chapter on the build environment](https://docs.gradle.org/current/userguide/build_environment.html).
+
+# Publishing
+
+(To be written)
 
 # References
 
@@ -62,17 +65,21 @@ For the second challenge, the password and the keyring can be encrypted by Travi
 ```bash
 # Install tools
 sudo apt-get install gnupg-curl
+
 # Set up key server cert
 wget https://sks-keyservers.net/sks-keyservers.netCA.pem
 mv sks-keyservers.netCA.pem sks-keyservers.netCA.crt
 sudo mv sks-keyservers.netCA.crt /usr/local/share/ca-certificates
-# No need to install as root
+# No need to install as we will reference it directly in the config
 # sudo update-ca-certificates
+
 # GnuPG config
 wget https://raw.githubusercontent.com/ioerror/duraconf/master/configs/gnupg/gpg.conf
 mv ~/.gnupg/gpg.conf ~/.gnupg/gpg.conf.old
 mv gpg.conf ~/.gnupg
-# Edit ~/.gunpg/gpg.conf
+
+##### Edit ~/.gunpg/gpg.conf #####
+
 # Install ssh server for scp the ring file
 sudo apt-get install openssh-server
 ```
@@ -89,13 +96,11 @@ sudo apt-get install openssh-server
 ### Travis Encrypt
 
 1. `travis login --github-token <token>` if you have set up an access token
-
 2. `travis encrypt-file secring.gpg -add` note it will ask to confirm the repo
-
-    ```
+```
     Detected repository as neurite/config, is this correct? |yes| no 
     Repository slug (owner/name): |neurite/config| computelab/config
     encrypting secring.gpg for computelab/config
     storing result as secring.gpg.enc
     storing secure env variables for decryption
-    ```
+```
