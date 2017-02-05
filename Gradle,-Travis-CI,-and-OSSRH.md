@@ -51,8 +51,14 @@ First, the key pairs are for personal use. The `secring.gpg` file is the entire 
 
 Second, the signing password and the signing keyring file must be sufficiently encrypted. We can use the travis command-line to [encrypt passwords](https://docs.travis-ci.com/user/encryption-keys/) or to [encrypt files](https://docs.travis-ci.com/user/encrypting-files/).
 
+Third, the signing signatory need to be passed by Travis to Gradle. Gradle supports [tiered properties](https://docs.gradle.org/current/userguide/build_environment.html). Environment variables can be passed in as Gradle properties. At the same time, Travis CI can set environment variables in [repository settings](https://docs.travis-ci.com/user/environment-variables/#Defining-Variables-in-Repository-Settings). A twist here is that Travis CI uses Ubuntu. The names of the environment variables must be all caps. So `ORG_GRADLE_PROJECT_signing.keyId=24875D73` would not work. A workaround I've found is to read the environment variables and pass the values on command-line. So in `.travis.yml` invoke gradle with the signatory read from the environment,
 
-4. Pass in the signatory as environment variables. For details, see [Gradle's chapter on the build environment](https://docs.gradle.org/current/userguide/build_environment.html).
+```bash
+     gradle clean build publish
+       -Psigning.keyId="${SIGNING_KEY_ID}"
+       -Psigning.password="${SIGNING_PASSWORD}"
+       -Psigning.secretKeyRingFile="${SIGNING_SECRET_KEY_RING_FILE}";
+```
 
 # Publishing
 
