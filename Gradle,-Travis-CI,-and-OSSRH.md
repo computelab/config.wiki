@@ -1,22 +1,47 @@
 # Signing
 
+Artifacts must be signed in order to be uploaded to the central repository. Signing is done in 3 steps.
+
+1. Create a PGP key pair.
+2. Publish the the public key.
+3. Set up the signing plugin of Gradle.
+
 ### GnuPG
 
-Artifacts must be signed in order to be uploaded to the central repository. Signing must be done via PGP. The tool to use is GnuPG.
+Signing must be done via PGP. The tool to use is GnuPG.
 
 1. On Debian or Ubuntu, GnuPG is available as `pgp` or `pgp2`. For details, see [Debian GnuPG](https://wiki.debian.org/GnuPG). Make sure to follow [best practices](https://riseup.net/en/security/message-security/openpgp/best-practices) as much as possible.
 
-2. On Mac, install and use [GPG Suite](https://gpgtools.org/)
+2. On Mac, install and use [GPG Suite](https://gpgtools.org/).
 
-### Local development
+For detailed instructions, see the excellent page of [Working with PGP Signatures](http://central.sonatype.org/pages/working-with-pgp-signatures.html).
 
-We may want to avoid signing entirely when developing locally. This is certainly a viable option. I just don't know an easy way of doing it. On the other hand, signing locally has the advantage of always testing the signing step.
+### The signing plugin
 
-1. Create a new key pair, or choose an existing one, for signing locally.
+Gradle's [signing plugin](https://docs.gradle.org/current/userguide/signing_plugin.html) is easy to set up.
 
-2. Add the signing signatory in the file `gradle.properties` in the user's home directory. The location of this file, the "gradle user home", can be specified by the $GRADLE_USER_HOME environment variable. Default is `~/.gradle/`.
+Add the following to `build.gradle`,
 
-3. As we are adding sensitive information, make sure only the current user has access to this `gradle.properties` file.
+```groovy
+    apply plugin: 'signing'
+    signing {
+        sign configurations.archives
+    }
+```
+
+Then, in the file `~/.gradle/gradle.properties` in the user's home directory, add the signing signatory,
+
+```
+    signing.keyId=24875D73
+    signing.password=secret
+    signing.secretKeyRingFile=/Users/me/.gnupg/secring.gpg
+```
+
+The location of this file is the Gradle's user home. It can be specified by the `$GRADLE_USER_HOME` environment variable. Default is `~/.gradle/`. As we are adding sensitive information, make sure only the current user has access to this `gradle.properties` file.
+
+Note, if the signing plugin complains the key ID is too long, you can get the key ID in short format by using `gpg --list-keys --keyid-format short`. Or just use the last 8 characters of the long ID.
+
+Note the signing plugin claims to support subkeys out of the box.
 
 ### Travis CI
 
