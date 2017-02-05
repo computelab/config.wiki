@@ -41,17 +41,21 @@ The location of this file is the Gradle's user home. It can be specified by the 
 
 Note, if the signing plugin complains the key ID is too long, you can get the key ID in short format by using `gpg --list-keys --keyid-format short`. Or just use the last 8 characters of the long ID.
 
-Note the signing plugin claims to support subkeys out of the box.
+Note the signing plugin claims to support subkeys out of the box. So, for Gradle, no need to remove subkeys. Just use them instead of the primary key.
 
 ### Travis CI
 
-1. One of the signing properties is the `secring.gpg` file. It is fine when used locally. However, we don't want to expose it in the repository for the CI service. Two reasons. First, the key pairs are for personal use. Second, the `secring.gpg` file is the entire key ring of private keys.
+The signing signatory are all sensitive information. Uploading them to CI services like Travis CI poses new challenges. First, the key pairs are for personal use. The `secring.gpg` file is the entire key ring of all the private keys. Instead, we should use a devoted keyring just for artifacts signing. Second, the password and the `secring.gpg` file must be sufficiently encrypted.
 
-2. A solution to the above problem is to use a devoted user for this purpose. We can add a user locally and call it `travis` for example. We can even do it on a virtual machine to make it portable.
+For the first challenge, we can use a devoted OS user just for this purpose. Or we can do it on a virtual machine and make it portable.
+
+For the second challenge, the password and the keyring can be encrypted by Travis.
 
 3. Create a key pair and grab the `secring.gpg` file. Encrypt the file using command-line `travis`. Add the encrypted file to the repository. Note do NOT add the original `secring.gpg` file.
 
 4. Pass in the signatory as environment variables. For details, see [Gradle's chapter on the build environment](https://docs.gradle.org/current/userguide/build_environment.html).
+
+# References
 
 ### Debian GnuPG Setup
 
@@ -95,9 +99,3 @@ sudo apt-get install openssh-server
     storing result as secring.gpg.enc
     storing secure env variables for decryption
     ```
-
-### Links
-
-1. [Working with PGP signatures](http://central.sonatype.org/pages/working-with-pgp-signatures.html)
-
-2. [OSSRH Guide](http://central.sonatype.org/pages/ossrh-guide.html)
